@@ -1,0 +1,144 @@
+:root {
+    --orange: #E87722;
+    --silver: #9EA3A8;
+    --bg:     #f5f5f5;
+    --fg:     #111;
+    --card:   #ffffff;
+    --border: #ddd;
+    --track:  #888;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Header ── */
+header {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+}
+
+header h1 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: #111;
+}
+
+#last-updated {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* ── Map card ── */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+}
+
+#map-container {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 2rem 2rem 1.5rem;
+    width: 100%;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border);
+}
+
+#metro-map {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+/* ── SVG text styles ── */
+.station-label {
+    fill: #222;
+    font-size: 11px;
+    text-anchor: middle;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+}
+
+.station-code {
+    fill: #999;
+    font-size: 9px;
+    text-anchor: middle;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.dir-label {
+    fill: #aaa;
+    font-size: 9px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Station circles — white fill, black border (WMATA style) */
+.station-dot {
+    fill: #fff;
+    stroke: #111;
+    stroke-width: 2.5;
+}
+
+/* Train car colors */
+.train-OR { fill: var(--orange); }
+.train-SV { fill: var(--silver); }
+
+/* Train window fill */
+.train-window { fill: rgba(255,255,255,0.35); }
+
+/* Pulse ring for arriving trains */
+@keyframes pulse {
+    0%   { r: 12; opacity: 0.8; }
+    100% { r: 22; opacity: 0; }
+}
+
+.pulse-ring {
+    animation: pulse 1.2s ease-out infinite;
+    fill: none;
+    stroke-width: 2;
+}
+
+/* ── Legend ── */
+#legend {
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+    font-size: 0.82rem;
+    color: #555;
+    align-items: center;
+}
+
+.legend-item.orange::before { content: "■ "; color: var(--orange); }
+.legend-item.silver::before { content: "■ "; color: var(--silver); }
+.legend-sep { color: #ccc; }
+
+/* ── Footer ── */
+footer {
+    padding: 0.7rem 2rem;
+    font-size: 0.75rem;
+    color: #aaa;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    background: #fff;
+}
+
+#status-text.ok    { color: #2a9d4e; }
+#status-text.error { color: #d9534f; }

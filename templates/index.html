@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arlington Metro Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Orange &amp; Silver Line &mdash; Live Train Tracker</h1>
+        <span id="last-updated">Loading&hellip;</span>
+    </header>
+
+    <main>
+        <div id="map-container">
+            <svg id="metro-map" viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Direction labels -->
+                <text x="20" y="79" class="dir-label">East &#9658;</text>
+                <text x="20" y="110" class="dir-label">&#9668; West</text>
+
+                <!-- Potomac River — multi-bend polygon, widens toward the south         -->
+                <!-- Top edge: enters angled from top-right, straightens, bends again   -->
+                <!-- Bottom edge: mirrors with more width as it flows south              -->
+                <polygon points="
+                    700,0
+                    750,0
+                    768,30
+                    768,55
+                    790,80
+                    815,110
+                    825,200
+                    790,200
+                    778,110
+                    752,80
+                    745,55
+                    744,30
+                    725,0
+                " fill="#7ab3d4"/>
+                <!-- "Potomac River" label — centered in the river, rotated along its flow -->
+                <text x="796" y="148" fill="#fff" font-size="7.5"
+                      text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif"
+                      font-style="italic" letter-spacing="0.6"
+                      transform="rotate(82,796,148)">Potomac River</text>
+
+                <!-- Orange line track (top, eastbound) -->
+                <line x1="60" y1="75" x2="840" y2="75"
+                      stroke="#E87722" stroke-width="5" stroke-linecap="round"/>
+                <!-- Silver line track (bottom, westbound) -->
+                <line x1="60" y1="105" x2="840" y2="105"
+                      stroke="#9EA3A8" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Station dots and labels (populated by JS on first load) -->
+                <g id="stations-layer"></g>
+
+                <!-- Train icons (redrawn every poll cycle) -->
+                <g id="trains-layer"></g>
+
+            </svg>
+
+            <div id="legend">
+                <span class="legend-item orange">Orange Line</span>
+                <span class="legend-item silver">Silver Line</span>
+                <span class="legend-sep">|</span>
+                <span class="legend-item">&#9658; Eastbound &rarr; Largo / New Carrollton</span>
+                <span class="legend-item">&#9668; Westbound &rarr; Vienna / Ashburn</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span id="status-text">Connecting&hellip;</span>
+        <span>Data: WMATA TrainPositions API &bull; Updates every 15 s</span>
+    </footer>
+
+    <script src="/static/metro.js"></script>
+</body>
+</html>
