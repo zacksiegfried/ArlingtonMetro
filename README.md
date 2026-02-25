@@ -1,4 +1,4 @@
-# ArlingtonMetro
+# Arlington Metro
 
 A live train tracker for the Orange and Silver lines between East Falls Church and Foggy Bottom, built with Python and Flask.
 
